@@ -7,9 +7,19 @@
 5. Trigger Names should be the first 33 characters of the Object API Name (excluding the __c for custom objects), followed by the word 'Trigger'.
 
 ```Apex
-trigger AccountTrigger on Account (before insert, before update, before delete, after insert, after update, after delete, after undelete) 
-{
-    DispatchTriggerHandler.dispatchHandlerToFire(new AccountTriggerHandler(), Bypass_Triggers__mdt.Account_Bypass__c);
+trigger AccountTrigger on Account (
+    before insert, 
+    before update, 
+    before delete, 
+    after insert, 
+    after update, 
+    after delete, 
+    after undelete
+) {
+    DispatchTriggerHandler.dispatchHandlerToFire(
+        new AccountTriggerHandler(), 
+        Bypass_Triggers__mdt.Account_Bypass__c
+    );
 }
 ```
 
