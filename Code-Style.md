@@ -77,12 +77,14 @@ Final Variables|UPPER
 
 # Loops
 
+**Record List Loop:**
 ```Apex
   for(sObject record : recordList) {
     // do something
   }
 ```
 
+**SOQL Query Loop:**
 ```Apex
   for(sObject record : [SELECT 
                           Id,
@@ -102,5 +104,24 @@ Final Variables|UPPER
                           StringField__c = 'Something']
   ) {
     // do something
+  }
+```
+
+# Maps
+
+If you plan on using data from a map, skip the map.containsKey(key) method and instead assign the map value to a variable using map.get(key). You can then check if the variable is null. This avoids a redundant check for the key in the map and also allows you to access all of the data in the variable without calling map.get(key).FieldName__c multiple for each field. This saves CPU time and improves overall code performance and readability.
+
+```Apex
+  Map<Id,Account> accountMap = new Map<Id, Account>([SELECT 
+                                                       Id,
+                                                       Name, 
+                                                       Phone 
+                                                     FROM Account]
+  );
+  Account acct;
+  acct = accountMap.get(Id);
+  if(acct != null) {
+    someVar = acct.Name;
+    someOtherVar = acct.Phone;
   }
 ```
