@@ -31,7 +31,7 @@ Final Variables|UPPER
 
 ```Apex
    public List<String> stringList { get; set; } // multiple empty functions
-  public List<String> stringList { get { return privateString; } } // single one-line function
+   public List<String> stringList { get { return privateString; } } // single one-line function
 ```
 
 4. Properties with multiple simple functions should each be placed on their own, single line inside of the property
