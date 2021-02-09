@@ -89,13 +89,13 @@ Final Variables|UPPER
   for(sObject record : [
     SELECT 
       Id,
-      FieldName__c,
-      StringField__c,
+      FieldName__c, // Optional Descriptor
+      StringField__c, // Optional Descriptor
       Integer_Field__c,
       (
         SELECT 
           Id, 
-          Name 
+          Name // Optional Descriptor
         FROM ChildRelationship__r 
         WHERE 
           FieldName__c = 'Value'
@@ -116,7 +116,7 @@ If you plan on using data from a map, skip the map.containsKey(key) method and i
   Map<Id,Account> accountMap = new Map<Id, Account>([
     SELECT 
       Id,
-      Name, 
+      Name, // Optional Descriptor
       Phone 
     FROM Account
   ]);
