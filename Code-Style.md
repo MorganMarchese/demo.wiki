@@ -1,3 +1,12 @@
+# Naming Style
+Entity|Style
+---|---
+Classes|Pascal
+Methods|lowerCamel
+Variables|lowerCamel
+Final Variables|UPPER
+
+
 # Method Signatures
 
 1. Method signatures should list each parameter on a separate line, indented within the method:
@@ -5,14 +14,36 @@
 ```Apex
   public static String methodName(
     Id recordId,
-    List<SObject> sObjectList,
+    List<SObject> sObjectList, // Optional Descriptor
     Set<String> stringSet,
-    List<Id> idList
+    List<Id> idList // Optional Descriptor
   ) {
     // Do Something
   }
 ```
 
+2. Simple One-Line Methods without Parameters should be placed on a single line
+```Apex
+  public Integer getRandomNumber() { return Math.random(); }
+```
+
+3. Properties with a single function, or multiple empty functions, should be placed on a single line
+
+```Apex
+   public List<String> stringList { get; set; }
+```
+
+```Apex
+  public List<String> stringList { get { return privateString; } }
+```
+
+4. Properties with multiple simple functions should each be placed on their own, single line inside of the property
+```Apex
+  public List<String> stringList {
+    get { return privateString; }
+    set { privateString = value; }
+  }
+```
 # SOQL/SOSL Queries
 
 1. Query arguments like SELECT, FROM, WHERE, and LIMIT should always be in capital letters
@@ -42,4 +73,34 @@
       FROM SObject_Name__c 
       WHERE Id = :recordId
     ];
+```
+
+# Loops
+
+```Apex
+  for(sObject record : recordList) {
+    // do something
+  }
+```
+
+```Apex
+  for(sObject record : [SELECT 
+                          Id,
+                          FieldName__c,
+                          StringField__c,
+                          Integer_Field__c,
+                          (
+                            SELECT 
+                              Id, 
+                              Name 
+                            FROM ChildRelationship__r 
+                            WHERE 
+                              FieldName__c = 'Value'
+                          )
+                        FROM sObject 
+                        WHERE 
+                          StringField__c = 'Something']
+  ) {
+    // do something
+  }
 ```
