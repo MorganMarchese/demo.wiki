@@ -8,17 +8,17 @@
 
 ```Apex
 trigger AccountTrigger on Account (
-    before insert, 
-    before update, 
-    before delete, 
-    after insert, 
-    after update, 
-    after delete, 
-    after undelete
+  before insert, 
+  before update, 
+  before delete, 
+  after insert, 
+  after update, 
+  after delete, 
+  after undelete
 ) {
     DispatchTriggerHandler.dispatchHandlerToFire(
-        new AccountTriggerHandler(), 
-        Bypass_Triggers__mdt.Account_Bypass__c
+      new AccountTriggerHandler(), 
+      Bypass_Triggers__mdt.Account_Bypass__c
     );
 }
 ```
