@@ -113,6 +113,7 @@ Final Variables|UPPER
 If you plan on using data from a map, skip the map.containsKey(key) method and instead assign the map value to a variable using map.get(key). You can then check if the variable is null. This avoids a redundant check for the key in the map and also allows you to access all of the data in the variable without calling map.get(key).FieldName__c multiple times for each field. This saves CPU time and improves overall code performance and readability.
 
 ```Apex
+  // Map of Accounts By Id
   Map<Id,Account> accountMap = new Map<Id, Account>([
     SELECT 
       Id,
@@ -120,10 +121,25 @@ If you plan on using data from a map, skip the map.containsKey(key) method and i
       Phone 
     FROM Account
   ]);
+
+  // Account object variable to be reused in a loop
   Account accountRecord;
-  accountRecord = accountMap.get(Id);
-  if(accountRecord != null) {
-    someVar = accountRecord.Name;
-    someOtherVar = accountRecord.Phone;
+  
+  /* Example Loop: Since Trigger.new doesn't contain data 
+  *  from parent objects, we will use the accountMap to get
+  *  the account info for each Contact 
+  */
+  for(Contact record : Trigger.new) {
+    /* Since .containsKey() and .get() both need to compare hashCode 
+    *  and check if the key matches in the map, calling both of them 
+    *  results in a double dip to CPU time for the same operation.
+    *  Instead we just store the results of .get() and then check 
+    *  if the result is null before working with the data
+    */
+    accountRecord = accountMap.get(record.AccountId);
+    if(accountRecord != null) {
+      someVar = accountRecord.Name;
+      someOtherVar = accountRecord.Phone;
+    }
   }
 ```
