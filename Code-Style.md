@@ -1,1 +1,45 @@
-This page is a work in progress.
+# Method Signatures
+
+1. Method signatures should list each parameter on a separate line, indented within the method:
+
+```Apex
+  public static String methodName(
+    Id recordId,
+    List<SObject> sObjectList,
+    Set<String> stringSet,
+    List<Id> idList
+  ) {
+    // Do Something
+  }
+```
+
+# SOQL/SOSL Queries
+
+1. Query arguments like SELECT, FROM, WHERE, and LIMIT should always be in capital letters
+2. Each field in the query should be listed on its own line, indented below the SELECT argument.
+3. Sub-queries, wrapped in parenthesis (), should start with an opening parenthesis on its own line, followed by an indented SELECT argument on its own line, and then query fields on their own lines, indented from SELECT.
+4. Queried fields should be grouped by their record/dot notation relationship. If you are querying for 4 fields on **ParentRecord**, and another 2 fields from **AnotherRecord** they should be listed together in the query.
+```Apex
+    SObject_Name__c record = [
+      SELECT
+        Id,
+        Name,
+        CurrencyIsoCode,
+        FieldName__c,
+        ParentRecord__r.FieldName__c, // Optional Descriptor
+        ParentRecord__r.Another_Field__c, // Optional Descriptor
+        AnotherRecord__r.FieldName__c, // Optional Descriptor
+        AnotherRecord__r.Another_Field__c, // Optional Descriptor
+        (
+          SELECT
+            Id,
+            NumberField__c,
+            StringField__c,
+            SomeObjectRelationship__r.Name, // Optional Descriptor
+            SomeObjectRelationship__r.FieldName__c // Optional Descriptor
+          FROM ChildRelationshipName__r
+        )
+      FROM SObject_Name__c 
+      WHERE Id = :recordId
+    ];
+```
