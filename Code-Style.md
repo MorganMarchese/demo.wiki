@@ -27,21 +27,18 @@ Final Variables|UPPER
   public Integer getRandomNumber() { return Math.random(); }
 ```
 
-3. Properties with a single function, or multiple empty functions, should be placed on a single line
+3. Properties with a single one-line function, or multiple empty functions, should be placed on a single line
 
 ```Apex
-   public List<String> stringList { get; set; }
-```
-
-```Apex
-  public List<String> stringList { get { return privateString; } }
+   public List<String> stringList { get; set; } // multiple empty functions
+  public List<String> stringList { get { return privateString; } } // single one-line function
 ```
 
 4. Properties with multiple simple functions should each be placed on their own, single line inside of the property
 ```Apex
-  public List<String> stringList {
-    get { return privateString; }
-    set { privateString = value; }
+  public List<String> stringList { // multiple simple functions
+    get { return privateString; } // individual child function
+    set { privateString = value; } // individual child function
   }
 ```
 # SOQL/SOSL Queries
