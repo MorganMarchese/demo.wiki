@@ -31,3 +31,12 @@ trigger AccountTrigger on Account (
 2. That Object handler class should extend TriggerHandlerExtension and implement TriggerHandlerInterface
 3. Object Handler class names should be the first 26 characters of the Object API Name (excluding the __c for custom objects), followed by the word 'TriggerHandler'. In the event that this naming convention does not accurately reflect the object, the first 32 characters of the Object API Name followed by 'TrigHdlr' is also acceptable.
 4. Object Handler classes should have public methods that match all trigger contexts.
+
+
+# Batch Classes
+
+# Scheduled Classes
+
+# Future Annotated Methods
+
+# Queuable Interface Methods
